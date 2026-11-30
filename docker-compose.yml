@@ -1,0 +1,10 @@
+services:
+  api: # nom du service
+    build:
+      context: .
+      dockerfile: dockerfile
+    image: churn-api:1.0 # nom donné à l'image construite
+    container_name: churn-api # nom du conteneur
+    ports:
+      - "8000:8000" # port du poste : port du conteneur
+    restart: unless-stopped # redémarrer en cas d'arrêt inattendu
