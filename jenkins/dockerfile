@@ -1,0 +1,14 @@
+# 1. Image officielle de Jenkins (version stable, Java 21)
+FROM jenkins/jenkins:lts-jdk21
+# 2. Passer en root pour installer des logiciels
+USER root
+# 3. Python, pour installer les bibliothèques et lancer les tests
+RUN apt-get update \
+&& apt-get install -y --no-install-recommends python3 python3-venv curl \
+&& rm -rf /var/lib/apt/lists/*
+# 4. Le client Docker seul (le moteur reste celui de Docker Desktop)
+RUN curl -fsSL https://download.docker.com/linux/static/stable/x86_64/docker-28.5.1.tgz \
+| tar xz --strip-components=1 -C /usr/local/bin docker/docker
+# 5. Revenir à l'utilisateur jenkins et installer les plugins
+USER jenkins
+RUN jenkins-plugin-cli --plugins workflow-aggregator git pipeline-stage-view blueocean

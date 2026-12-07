@@ -1,0 +1,12 @@
+services:
+  jenkins:
+    build: . # image construite avec jenkins/Dockerfile
+    container_name: jenkins
+    user: root # pour utiliser le socket Docker sans réglage
+    ports:
+      - "8080:8080" # interface web de Jenkins
+    volumes:
+      - jenkins_home:/var/jenkins_home # jobs et réglages conservés
+      - /var/run/docker.sock:/var/run/docker.sock # piloter Docker Desktop
+volumes:
+  jenkins_home:
