@@ -13,7 +13,7 @@ def test_health():
 def test_client_a_risque_part():
     reponse = client.post("/predict", json=CLIENT)
     assert reponse.status_code == 200
-    assert reponse.json()["churn"] == 0
+    assert reponse.json()["churn"] == 1
 def test_client_fidele_reste():
     fidele = dict(CLIENT, abonnement="Premium", anciennete=10, consommation=80)
     reponse = client.post("/predict", json=fidele)
